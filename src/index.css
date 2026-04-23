@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Raleway:wght@300;600&family=Outfit:wght@400;700&display=swap');
+
+:root {
+  --primary-pink: #ff4b5c;
+  --secondary-pink: #ff1e40;
+  --glass-bg: rgba(0, 0, 0, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: white;
+  overflow: hidden;
+  background-color: #1a1a1a;
+}
+
+.page-container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center;
+  padding: 20px;
+  transition: all 0.5s ease-in-out;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  max-width: 90%;
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  margin-bottom: 24px;
+  text-shadow: var(--text-shadow);
+  line-height: 1.2;
+}
+
+p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  text-shadow: var(--text-shadow);
+  font-weight: 300;
+}
+
+.btn-group {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 16px 40px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+  color: white;
+  box-shadow: 0 10px 20px rgba(255, 75, 92, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(255, 75, 92, 0.5);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px);
+}
+
+.floating-heart {
+  font-size: 80px;
+  animation: heartbeat 1.5s infinite ease-in-out;
+  margin: 20px 0;
+  filter: drop-shadow(0 0 10px rgba(255, 75, 92, 0.5));
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ring-img {
+  width: 250px;
+  height: auto;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  margin-bottom: 20px;
+}
+
+.ring-img:hover {
+  transform: rotate(5deg) scale(1.1);
+  box-shadow: 0 15px 40px rgba(255,255,255,0.2);
+}
+
+.poetry-text {
+  font-style: italic;
+  font-family: 'Raleway', sans-serif;
+  line-height: 1.6;
+  font-size: 1.4rem;
+}
+
+/* Animations for route transitions */
+.fade-enter {
+  opacity: 0;
+}
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 500ms ease-in;
+}
+.fade-exit {
+  opacity: 1;
+}
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+  .page-container {
+    padding: 15px;
+    background-attachment: fixed; /* Better mobile background scrolling */
+  }
+
+  .glass-card {
+    padding: 25px 20px;
+    border-radius: 16px;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
+    margin-bottom: 16px;
+  }
+
+  p, .poetry-text {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1rem;
+  }
+
+  .ring-img {
+    width: 200px;
+    max-width: 80vw;
+  }
+
+  .floating-heart {
+    font-size: 60px;
+  }
+}
